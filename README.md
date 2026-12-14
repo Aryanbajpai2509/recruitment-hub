@@ -1,58 +1,66 @@
-# Salesforce DX Project
+# Recruitment Hub
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A Recruitment Management System built on the Salesforce platform. It tracks job requisitions, candidates and interviews, automates interview creation, prevents duplicate candidates, and lets recruiters search candidates by name or skill.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## Features
 
-## Prerequisites
+- **Data model:** three custom objects (Job Requisition, Candidate, Interview) connected with lookup relationships, picklists, a Full-Time record type and custom page layouts.
+- **Flow automation:** a record-triggered Flow creates an Interview record, linked to the candidate and their job requisition, when a candidate's status changes to "Interview". It includes fault handling.
+- **Duplicate prevention:** an Apex trigger with a handler class blocks candidates with a duplicate email.
+- **Candidate search:** a Lightning Web Component (`candidateSearch`) searches candidates by name or skill and shows the results in a datatable.
+- **Reporting:** custom report types, reports and a dashboard showing open requisitions and the candidate pipeline by status.
 
-Before you start, make sure you have:
+## Tech Stack
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+Apex, SOQL, Lightning Web Components (HTML, JavaScript), Salesforce Flow, Reports , Dashboards and Visual Studio Code
 
-## Project Structure
+## How It Works
 
-Your DX project follows this structure:
+### Duplicate email prevention
+The trigger `CandidateTrigger` runs before insert and before update and calls `CandidateTriggerHandler`. The handler:
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+1. Collects the emails (lowercased) from the records being saved.
+2. Runs one SOQL query to find existing candidates with those emails, excluding the records being saved, so editing a candidate never flags it as a duplicate of itself.
+3. Adds an error to any record whose email already exists in the database, or that appears earlier in the same batch.
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+The handler is bulk-safe: it uses a single query regardless of how many records are saved.
 
-## Get Started
+### Candidate search
+`CandidateSearchController.searchCandidates` is an `@AuraEnabled(cacheable=true)` method that returns candidates whose Name or Skills contains the search text (up to 50 results). The `candidateSearch` LWC calls it with async/await as the user types and displays the results in a `lightning-datatable`.
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+## Testing
 
-## Common Salesforce CLI Commands
+`CandidateTriggerTest` covers:
 
-Here are common CLI commands that you'll use the most:
+- a duplicate email being blocked, and the error message returned
+- an existing candidate being edited successfully
+- a candidate with a blank email being saved
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+Code coverage for `CandidateTriggerHandler` is 95%.
 
-## Use Agentforce Vibes to Build Lightning Apps
+## Repository Contents
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+```
+force-app/main/default/
+├── classes/
+│   ├── CandidateTriggerHandler.cls
+│   ├── CandidateTriggerTest.cls
+│   └── CandidateSearchController.cls
+├── triggers/
+│   └── CandidateTrigger.trigger
+└── lwc/
+    └── candidateSearch/
+```
 
-## Additional Resources
+The custom objects, Flow, reports and dashboard are configured in the Salesforce org.
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+## Screenshots
 
+Add images to a `screenshots` folder and link them here:
+
+<!-- ![Candidate search](screenshots/candidate-search.png) -->
+<!-- ![Dashboard](screenshots/dashboard.png) -->
+
+## Author
+
+Aryan Bajpai
