@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Candidates Search">
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                type="search"
+                label="Search By Name or Skills"
+                onchange={handleSearchChange}>
+            </lightning-input>
+            <lightning-datatable
+                key-field="Id"
+                data={candidates}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+    
+</template>
