@@ -56,10 +56,17 @@ The custom objects, Flow, reports and dashboard are configured in the Salesforce
 
 ## Screenshots
 
-Add images to a `screenshots` folder and link them here:
+### Candidate Search
+![Candidate search](screenshots/candidate-search.png)
 
-<!-- ![Candidate search](screenshots/candidate-search.png) -->
-<!-- ![Dashboard](screenshots/dashboard.png) -->
+### Data Model
+![Data model](screenshots/data-model.png)
+
+### Flow Automation
+![Interview creation flow](screenshots/flow.png)
+
+### Duplicate Email Prevention
+![Duplicate email error](screenshots/duplicate-error.png)
 
 ## Author
 
