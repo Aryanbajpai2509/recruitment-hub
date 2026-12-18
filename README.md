@@ -68,6 +68,59 @@ The custom objects, Flow, reports and dashboard are configured in the Salesforce
 ### Duplicate Email Prevention
 ![Duplicate email error](screenshots/duplicate-error.png)
 
+# ------------------------------------------------------------------------------
+
+# Project 2: Lead Qualification with Salesforce AI
+
+**Problem:** sales reps spend time on weak leads and can miss strong ones, which lowers the number of leads that become opportunities.
+
+## What I Built
+
+- **Lead Score and Lead Priority:** formula fields that score each lead from its contact details, lead source and company size, and label it Hot, Warm or Cold. The weights are example values that a company can tune.
+- **Hot-lead automation:** a record-triggered Flow creates a follow-up task, due the next day, for the lead owner when a lead reaches a Hot score.
+- **AI next action:** a Prompt Builder (Field Generation) template summarizes the lead, explains the score rule by rule, and suggests the next action, channel and timing. It is told to use only the lead's data and to say when a detail is missing.
+- **Conversion tracking:** a report and dashboard showing converted and unconverted leads by priority, so a team can measure whether prioritizing leads changes conversion.
+
+## Lead Score and Priority
+
+Each lead gets a score and a Hot, Warm or Cold label based on its details.
+
+![Lead score and priority](screenshots/lead-score-priority.png)
+
+## Hot Lead Follow-Up Automation
+
+When a lead reaches a Hot score, a Flow creates a follow-up task for the lead owner, due the next day.
+
+![Hot lead follow-up task](screenshots/hot-lead-task.png)
+
+## AI Prompt Template: Hot Lead Preview
+
+The template explains the score rule by rule and recommends a next action for a Hot lead.
+
+![Prompt preview, hot lead](screenshots/prompt-preview-hot.png)
+
+## AI Prompt Template: Cold Lead Preview
+
+For a Cold lead, the same template recommends a lower-effort follow-up and notes the missing contact details.
+
+![Prompt preview, cold lead](screenshots/prompt-preview-cold.png)
+
+## AI Next Action on the Lead Record
+
+The generated text is saved into the AI Next Action field on the lead, so reps see it where they work.
+
+![AI Next Action on a lead](screenshots/lead-ai-next-action.png)
+
+## Lead Conversion Dashboard
+
+A dashboard showing converted and unconverted leads by priority.
+
+![Lead dashboard](screenshots/lead-dashboard.png)
+
+## Note
+
+This was tested with sample leads, so it demonstrates the approach and does not claim a measured conversion improvement.
+
 ## Author
 
 Aryan Bajpai
