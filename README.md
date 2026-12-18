@@ -68,7 +68,7 @@ The custom objects, Flow, reports and dashboard are configured in the Salesforce
 ### Duplicate Email Prevention
 ![Duplicate email error](screenshots/duplicate-error.png)
 
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------
 
 # Project 2: Lead Qualification with Salesforce AI
 
